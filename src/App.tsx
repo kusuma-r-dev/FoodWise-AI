@@ -42,6 +42,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import {
+  askCopilot,
   createInventory,
   createListing,
   createRequest,
@@ -52,7 +53,6 @@ import {
   getRequests,
   updateOrganizationStatus,
   updateRequestStatus,
-  addCopilot
 } from './services/api';
 
 /* ==========================================================================
@@ -2715,21 +2715,23 @@ function FoodWiseCopilotModal({ onClose, role }: { onClose: () => void; role: st
     'What are the mandatory FSSAI food donation rules?'
   ];
 
-const handleSend = async (textToSend?: string) => {
-  const q = textToSend || input;
-  if (!q.trim() || thinking) return;
-  setMessages(prev => [...prev, { sender: 'user', text: q }]);
-  if (!textToSend) setInput('');
-  setThinking(true);
-  try {
-    const reply = await askCopilot(q, role);
-    setMessages(prev => [...prev, { sender: 'ai', text: reply }]);
-  } catch (error) {
-    setMessages(prev => [...prev, { sender: 'ai', text: `Sorry, I couldn't get an answer: ${getErrorMessage(error)}` }]);
-  } finally {
-    setThinking(false);
-  }
-};
+  const handleSend = async (textToSend?: string) => {
+    const q = textToSend || input;
+    if (!q.trim() || thinking) return;
+
+    setMessages(prev => [...prev, { sender: 'user', text: q }]);
+    if (!textToSend) setInput('');
+    setThinking(true);
+
+    try {
+      const reply = await askCopilot(q, role);
+      setMessages(prev => [...prev, { sender: 'ai', text: reply }]);
+    } catch (error) {
+      setMessages(prev => [...prev, { sender: 'ai', text: `Sorry, I couldn't get an answer: ${getErrorMessage(error)}` }]);
+    } finally {
+      setThinking(false);
+    }
+  };
 
   return (
     <div className="modal show d-block fade-in-backdrop" style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1080 }}>
