@@ -22,9 +22,12 @@ export function createApp({ aiRoutes: aiRoutesOverride } = {}) {
     const app = express();
 
     app.use(cors({
-        origin: "http://localhost:3000"
+    origin: [
+        "http://localhost:3000",
+        "https://food-wise-ai-4sight.vercel.app",
+        "https://food-wise-csy2djpw0-kusumar004-2608s-projects.vercel.app"
+    ]
     }));
-
     app.use(express.json());
 
     // Public authentication routes
