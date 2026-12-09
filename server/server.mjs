@@ -25,10 +25,10 @@ export function createApp({ aiRoutes: aiRoutesOverride } = {}) {
     origin: [
         "http://localhost:3000",
         "https://food-wise-ai-4sight.vercel.app",
-        "https://food-wise-csy2djpw0-kusumar004-2608s-projects.vercel.app"
+        "https://food-wise-csy2djpw0-kusumar004-2608s-projects.vercel.app",
+        "https://food-wise-ai-git-integration-f-b702ae-kusumar004-2608s-projects.vercel.app"
     ]
     }));
-    app.use(express.json());
 
     // Public authentication routes
     app.use("/api/auth", authRoutes);
